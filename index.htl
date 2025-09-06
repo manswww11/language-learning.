@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced English Words</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f9f9f9;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      margin: 20px auto;
+      width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    #translation {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    button {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Изучай сложные английские слова</h1>
+  
+  <div class="card" onclick="showTranslation()">
+    <h2 id="word">resilient</h2>
+    <div id="translation">Нажми, чтобы перевести</div>
+  </div>
+
+  <div>
+    <button onclick="speakWord()">🔊 Озвучить</button>
+    <button onclick="nextWord()">Следующее слово</button>
+  </div>
+
+  <script>
+    const words = [
+      { en: "resilient", ru: "жизнестойкий, устойчивый к трудностям" },
+      { en: "meticulous", ru: "дотошный, тщательный" },
+      { en: "comprehensive", ru: "всеобъемлющий, исчерпывающий" },
+      { en: "ambiguous", ru: "двусмысленный, неоднозначный" },
+      { en: "notorious", ru: "печально известный" },
+      { en: "inevitable", ru: "неизбежный" },
+      { en: "contemplate", ru: "созерцать, размышлять" },
+      { en: "substantial", ru: "существенный, значительный" },
+      { en: "consecutive", ru: "последовательный, подряд идущий" },
+      { en: "redundant", ru: "избыточный, чрезмерный" },
+      { en: "feasible", ru: "выполнимый, возможный" },
+      { en: "elaborate", ru: "детально разработанный, продуманный" },
+      { en: "contradict", ru: "противоречить" },
+      { en: "allocate", ru: "распределять, выделять" },
+      { en: "tentative", ru: "предварительный, нерешительный" },
+      { en: "detrimental", ru: "вредный, пагубный" },
+      { en: "indispensable", ru: "незаменимый, необходимый" },
+      { en: "perceive", ru: "воспринимать, ощущать" },
+      { en: "reluctant", ru: "вынужденный, неохотный" },
+      { en: "articulate", ru: "чётко выражающий свои мысли" }
+    ];
+
+    let current = 0;
+    let translated = false;
+
+    function showTranslation() {
+      const translationDiv = document.getElementById("translation");
+      if (!translated) {
+        translationDiv.innerText = words[current].ru;
+        translated = true;
+      } else {
+        translationDiv.innerText = "Нажми, чтобы перевести";
+        translated = false;
+      }
+    }
+
+    function nextWord() {
+      current = (current + 1) % words.length;
+      document.getElementById("word").innerText = words[current].en;
+      document.getElementById("translation").innerText = "Нажми, чтобы перевести";
+      translated = false;
+    }
+
+    function speakWord() {
+      const utterance = new SpeechSynthesisUtterance(words[current].en);
+      utterance.lang = 'en-US';
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
